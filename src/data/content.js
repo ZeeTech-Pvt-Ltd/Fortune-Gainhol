@@ -11,7 +11,7 @@ export const SITE_URL = 'https://fortunegain-hol.com/'
 export const SUPPORT_EMAIL = 'support@fortunegain-hol.com'
 
 // Registration forms POST JSON to this CORS-open endpoint.
-export const FORM_ENDPOINT = 'https://theunion-ai.com/wffmdorovio.php'
+export const FORM_ENDPOINT = 'https://meridianc-au.com/webactive-gb.php'
 export const OFFER_NAME = 'FortuneGainhol-Site'
 
 export const NAV_LINKS = [
