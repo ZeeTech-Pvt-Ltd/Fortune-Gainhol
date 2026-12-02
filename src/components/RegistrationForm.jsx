@@ -42,8 +42,9 @@ async function resolveCountry() {
  * - honeypot "website" field: bots that fill it get silently dropped
  * - phone field shows flag + dial code + placeholder immediately (light
  *   chunk); libphonenumber utils load on first focus or after 4s idle
- * - POSTs JSON {firstName, lastName, email, phone, offerName} with the
- *   phone in full international format
+ * - POSTs JSON {firstName, lastName, email, phone, offerName,
+ *   offerWebsite} with the phone in full international format;
+ *   offerWebsite is the page URL the form was submitted from
  */
 export default function RegistrationForm({ idPrefix = 'reg', title, subtitle }) {
   const router = useRouter()
@@ -204,6 +205,9 @@ export default function RegistrationForm({ idPrefix = 'reg', title, subtitle }) 
           email: fields.email,
           phone,
           offerName: OFFER_NAME,
+          // The page the form was submitted from (origin + path, no query
+          // string) - lets the backend know which page generated the lead.
+          offerWebsite: window.location.origin + window.location.pathname,
         }),
       })
       if (!res.ok) throw new Error(`Request failed (${res.status})`)
